@@ -12,7 +12,12 @@ import SomethingWentWrong from './components/Error';
 
 function App() {
   const [UserLoggedIn, setUserLoggedIn] = useState(false)
-
+  useEffect(() => {
+          WebSocketService.connect();
+          return () => {
+              WebSocketService.disconnect();
+          };
+      }, []);
   return (
     <BrowserRouter>
       <Routes>
