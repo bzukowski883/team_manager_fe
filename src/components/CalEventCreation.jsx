@@ -2,6 +2,7 @@ import "../styles/tokens.css"
 import "../styles/mainComponent.css"
 import "../styles/components.css"
 import "../styles/calendar.css"
+import { createCalendarEvent } from "../services/calendarservices"
 import { useEffect, useState } from "react"
 
 export default function CreateEventBox({
@@ -22,12 +23,12 @@ export default function CreateEventBox({
     endTime: new Date(),
   })
 
-  function handelSubmit(e) {
+  async function handleEventSubmit(e) {
     e.preventDefault(); // Prevent the browser from reloading the page
 
-    // TODO: maybe combine the dates and times? not sure, this is nicer so maybe just use seperated values
+    let response = await createCalendarEvent(newEventData)
 
-    console.log(`Create new event`, newEventData)
+    console.log(response)
   };
 
 
@@ -50,7 +51,7 @@ export default function CreateEventBox({
       "--size-y":sizeY,
       }}>
       <div className="box-container">
-        <form onSubmit={handelSubmit} className="create-event-form">
+        <form onSubmit={handleEventSubmit} className="create-event-form">
           <h1>Create Event</h1>
           <input 
             id="title" 

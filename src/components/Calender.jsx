@@ -44,6 +44,27 @@ export default function Calendar() {
   )
 }
 
+//this chunk is code that runs when a new message created notification is passed by the server via ws
+useEffect(() => {
+
+    const handleEventCreated = (event) => {
+        setCalEvents(prev => [
+            ...prev,
+            event
+        ]);
+        //we now need to rerender the page, however this cannot happen as far as I can see with the current setup, so I will need you to rework
+        //your code a bit to follow abstraction logic. Fetching should never be hardcoded to be grouped with the way it is used!
+        //ALSO COMMENT YOUR FUNCTIONS PLEASE!!!!
+        //i have no clue what these do
+    };
+
+    WSService.on(
+        "calendarEventCreated",
+        handleEventCreated
+    );
+
+}, []);
+
 function CalendarWeekDisplay({
   curDateTime = new Date(), 
   numOfColumns = 7,
@@ -223,4 +244,5 @@ function DisplayEvent({
       <div className="calendar-item-description">{description}</div>
     </div>
   )
+
 }

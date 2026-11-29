@@ -1,4 +1,4 @@
-import { getExampleOne, fetchCalendarEventsByDate } from "../api/calendar.js"
+import { getExampleOne, fetchCalendarEventsByDate, createCalendarEventAPI } from "../api/calendar.js"
 
 export async function getExampleZero(){
     let response = await getExampleOne()
@@ -12,3 +12,13 @@ export async function GetCalendarEventsOnDay(fromDate, toDate) {
     return response.data
 }
 
+/**
+ * 
+ * @param {object} data This is all calendar data
+ * @returns {string} This is a confirmation or error code
+ */
+export async function createCalendarEvent(data){
+    let confirmation = await createCalendarEventAPI(data)
+    console.log(`response: ${confirmation}`)
+    return confirmation
+}

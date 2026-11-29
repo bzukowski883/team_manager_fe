@@ -11,3 +11,7 @@ export async function fetchCalendarEventsByDate(fromDate, toDate) {
         "data": debugGetEvents()
     }
 }
+
+export async function createCalendarEventAPI(data){
+    return await axios.post("/api/calendar/create", data)
+}
