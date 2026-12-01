@@ -4,10 +4,14 @@ import "./../styles/tokens.css"
 import "./../styles/login.css"
 import LogoMedium from "./Logo";
 
+/** The page that contains the log in form. 
+ * - Browser window does not reload on submit.
+ * - Functions as its own page without the header and sidebar.
+ * */
 export default function Login() {
   function handelSubmit(e) {
-    e.preventDefault(); // Prevent the browser from reloading the page
-
+    e.preventDefault(); // Prevents the browser from reloading the page
+    //TODO: add functionality
     console.log(`Submit sign up form`)
   };
 
