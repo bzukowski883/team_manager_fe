@@ -23,7 +23,7 @@ export default function Login() {
 
             <button type="submit" className="submit-button">Log in</button>
 
-          <div className="sign-up">Dont have an account? <Link to="/sign-up" className="link">Sign up here!</Link> </div>
+            <div className="sign-up">Dont have an account? <Link to="/sign-up" className="link">Sign up here!</Link> </div>
           </div>
         </form>
       </div>
