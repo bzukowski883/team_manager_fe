@@ -5,6 +5,14 @@ import "../styles/calendar.css"
 import { createCalendarEvent } from "../services/calendarservices"
 import { useEffect, useState } from "react"
 
+/** this is the floating and at some point draggable window that lets you create an event.
+ * @param {string} [param0.posX='auto'] - The position from the left of the screen.
+ * @param {string} [param0.posRight='100px'] - The position from the right of the screen.
+ * @param {string} [param0.posY='100px'] - The position from the top of the screen.
+ * @param {string} [param0.posBottom='auto'] - The position from the bottom of the screen.
+ * @param {string} [param0.sizeX='fit-content'] - The horizontal size of the window.
+ * @param {string} [param0.sizeY=`fit-content`] - The vertical size of the window.
+*/
 export default function CreateEventBox({
   posX: posLeft = 'auto',
   posRight = '100px',
@@ -13,6 +21,7 @@ export default function CreateEventBox({
   sizeX = 'fit-content', 
   sizeY = `fit-content`,
 }) {
+  /** This is what stores the data for the new event. */
   const [newEventData, setNewEventData] = useState({
     title: '',
     description: '',
@@ -23,15 +32,16 @@ export default function CreateEventBox({
     endTime: new Date(),
   })
 
+  /** run when the creat button is pressed. */
   async function handleEventSubmit(e) {
-    e.preventDefault(); // Prevent the browser from reloading the page
+    e.preventDefault(); // Prevents the browser from reloading the page
 
     let response = await createCalendarEvent(newEventData)
 
     console.log(response)
   };
 
-
+  /** Handels when any of the form values change and updates the new event data object. */ 
   const handelChange = (e) => {
     const { name, value } = e.target
     console.log(`handelChange[`, name, `]:`, value)
@@ -87,6 +97,7 @@ export default function CreateEventBox({
   )
 }
 
+/** The color dropdown component for choosing event colors */
 function ColorChoices({style, onChange, name, }) {
   
   const options = [

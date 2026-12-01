@@ -8,6 +8,7 @@ import WSService from "../services/WebSocketService.js"
 import Sidebar from "./Sidebar";
 import CreateEventBox from "./CalEventCreation.jsx"
 
+/** The calendar page */
 export default function Calendar() {
   // the vertical zoom value / how far apart are each hour on each column 
   const HOUR_SCALE_IN_PX = 50;
@@ -60,7 +61,13 @@ export default function Calendar() {
 }
 
 
-
+/** This is the component responcible for the placement logic
+ * @param {Date} [curDateTime=new Date()] - The current date and time.
+ * @param {number} [numOfColumns=7] - The number of days to be displayed.
+ * @param {*} HOUR_SCALE_IN_PX - The converter from number of hours to pixels.
+ * @param {*} events - the getter for events
+ * @param {*} setEvents - the setter for events
+*/
 function CalendarWeekDisplay({
   curDateTime = new Date(), 
   numOfColumns = 7,
@@ -77,14 +84,17 @@ function CalendarWeekDisplay({
 
   let monthDay = curDateTime.getDate()
   let weekDay = curDateTime.getDay()
+  /** used to convert the day of the week from a number to text. */ 
   let longDayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
+  /** the current day at time 00:00:00.00 */
   let curDay = new Date();
   curDay.setHours(0, 0, 0, 0)
 
   let weekStart = new Date(curDay)
   weekStart.setDate(weekStart.getDate() - weekStart.getDay())
   
+  // 
   useEffect(() => {
     const fetchColumnEvents = async () => {
 
@@ -107,6 +117,7 @@ function CalendarWeekDisplay({
     fetchColumnEvents();
   }, [timeChunk]);
 
+  /** This is used to convert an event from a JSON object to a react component that can be drawn to the screen. */
   function DisplayJsonEvent(eventAsJson) {
     //TODO: make this support multi-day spanning events
     eventAsJson = eventAsJson.eventAsJson;
@@ -121,6 +132,7 @@ function CalendarWeekDisplay({
       startTime = endTime;
       endTime = foo;
     }
+    // prints like to avoid stringifying the JSON event so that it can be collapsed in the browser console.
     console.log("THIS IS THE EVENT THAT IS BEING POSTED:", eventAsJson)
     return(
       <DisplayEvent
@@ -163,6 +175,10 @@ function CalendarWeekDisplay({
   )
 }
 
+/** The container that stores a horizontal row of the vertical ``DisplayEventColumn``s.
+ * - This is the horizontal axis.
+ * * This has no placement logic on its own.
+ */
 function CalendarDisplayColumns({
   children, style}) {
   return (
@@ -180,7 +196,12 @@ function timeStringToHours(timeString) {
   const [hours, minutes] = timeString.split(":").map(Number);
   return hours + minutes / 60;
 }
-
+/** The verticle column that represents a single day. 
+ * - This is the vertical axis.
+ * * This has no placement logic on its own.
+ * 
+ * @param {string} [day_name="Day"] - The name of the day to be displayed at the top of the column.
+*/
 function DisplayEventColumn({
   day_name = "Day",
   children, style}) {
@@ -194,6 +215,14 @@ function DisplayEventColumn({
   )
 }
 
+/** The visual component that represents an indevidual calendar event.
+ * @param {string} [title="event title"] - The title of the event.
+ * @param {string} [displayColor="var(--color-blue)"] - The color of the event.
+ * @param {string} [description="desc"] - The description of the event.
+ * @param {number} [display_hour_scale=1] - The converter from number of hours to pixels.
+ * @param {number} [start_time=0] - The time in hours that the event starts. range: (0 - 24).
+ * @param {number} [length_time=1] - The length of time in hours that the event lasts.
+*/
 function DisplayEvent({
   title = "event title", 
   displayColor = "var(--color-blue)", 
