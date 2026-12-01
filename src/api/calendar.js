@@ -6,10 +6,7 @@ export async function getExampleOne() {
 }
 
 export async function fetchCalendarEventsByDate(fromDate, toDate) {
-    // TODO: replace with axios call
-    return {
-        "data": debugGetEvents()
-    }
+    return await axios.get("/api/calendar")
 }
 
 export async function createCalendarEventAPI(data){

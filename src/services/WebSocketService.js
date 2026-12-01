@@ -1,7 +1,7 @@
 class WebSocketService {
     constructor() {
         this.socket = null;
-        listeners = {}
+        this.listeners = {}
     }
 
     connect() {
@@ -19,17 +19,16 @@ class WebSocketService {
 
         //this is called when a message is recieved from the server, and the switch determines what to do with it based on type
         this.socket.addEventListener("message", (event) => {
+            console.log(event)
             const message = JSON.parse(event.data);
             
             console.log("Received:", message);
 
-            switch (message.type) {
-                case "calendarEventCreated":
-                    this.handleEventCreated(message.data)
-                    break;
-            }
+            this.emit(message.type, message.data)
+            
         });
 
+        //what happens on close
         this.socket.addEventListener("close", (event) => {
             console.log(
                 "Disconnected",
@@ -65,11 +64,12 @@ class WebSocketService {
     }
 
     //trigger an existing event listener
-    emit(key, data){
+    emit(key, message){
+        console.log(message)
         const callbacks = this.listeners[key] || []
-        
+
         for (let callback of callbacks)
-            callback(data)
+            callback(message)
     }
 }
 

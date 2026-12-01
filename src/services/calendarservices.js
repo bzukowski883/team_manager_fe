@@ -13,12 +13,12 @@ export async function GetCalendarEventsOnDay(fromDate, toDate) {
 }
 
 /**
- * 
+ * Asks API to return events
  * @param {object} data This is all calendar data
  * @returns {string} This is a confirmation or error code
  */
 export async function createCalendarEvent(data){
     let confirmation = await createCalendarEventAPI(data)
-    console.log(`response: ${confirmation}`)
+    console.log(`response: `, confirmation)
     return confirmation
 }
