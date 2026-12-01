@@ -2,24 +2,41 @@ import "../styles/tokens.css"
 import "../styles/mainComponent.css"
 import "../styles/components.css"
 import "../styles/calendar.css"
-import { getExampleZero, GetCalendarEventsOnDay} from "../services/calendarservices.js"
+import { GetCalendarEventsOnDay} from "../services/calendarservices.js"
 import { useEffect, useState } from "react"
-import SomethingWentWrong from "./Error"
+import WSService from "../services/WebSocketService.js"
 import Sidebar from "./Sidebar";
+import CreateEventBox from "./CalEventCreation.jsx"
 
 export default function Calendar() {
-  const [buttonText, setButtonText] = useState("Do something with the server!");
-
-  async function handleClick() {
-    const res = await getExampleZero();
-    setButtonText(res);
-  }
-
   // the vertical zoom value / how far apart are each hour on each column 
   const HOUR_SCALE_IN_PX = 50;
   const NUM_OF_COLUMNS = 7;
 
-  const [curDateTime, setCurDateTime] = useState(new Date());
+  const [curDateTime, setCurDateTime] = useState(new Date())
+  const [events, setEvents] = useState([])
+
+  //this chunk is code that runs when a new message created notification is passed by the server via ws
+  useEffect(() => {
+
+    const handleEventCreated = (event) => {
+      console.log("THIS IS INSIDE OF EMIT", event)
+      setEvents(prev => [
+          ...prev,
+          event
+      ]);
+      //we now need to rerender the page, however this cannot happen as far as I can see with the current setup, so I will need you to rework
+      //your code a bit to follow abstraction logic. Fetching should never be hardcoded to be grouped with the way it is used!
+      //ALSO COMMENT YOUR FUNCTIONS PLEASE!!!!
+      //i have no clue what these do
+    };
+
+    WSService.on(
+        "calendarEventCreated",
+        handleEventCreated
+    );
+
+  }, []);
 
   return (
     <div className="main-window">
@@ -36,20 +53,26 @@ export default function Calendar() {
         <div>setting 4</div>
         <div>etc...</div>
       </Sidebar>
-      <CalendarWeekDisplay curDateTime={curDateTime} numOfColumns={NUM_OF_COLUMNS} HOUR_SCALE_IN_PX={HOUR_SCALE_IN_PX}/>
-      {/* <button onClick={handleClick}>{buttonText}</button> */}
+      <CalendarWeekDisplay curDateTime={curDateTime} numOfColumns={NUM_OF_COLUMNS} HOUR_SCALE_IN_PX={HOUR_SCALE_IN_PX} events={events} setEvents={setEvents}/>
+      <CreateEventBox sizeX="500px"/>
     </div>
   )
 }
+
+
 
 function CalendarWeekDisplay({
   curDateTime = new Date(), 
   numOfColumns = 7,
   HOUR_SCALE_IN_PX,
+  events,
+  setEvents
 }) {
   const [isLoading, setIsLoading] = useState(true);
-  const [columnEvents, setColumnEvents] = useState([]); 
+  const [timeChunk, sentTimeChunk] = useState(0)
 
+  console.log("events to deconstruct!:", events)
+  const columnEvents = Map.groupBy(events, ({startDate}) => new Date(startDate).toDateString())
   const columnSize = ( 1 / numOfColumns ) * 100;
 
   let monthDay = curDateTime.getDate()
@@ -57,58 +80,22 @@ function CalendarWeekDisplay({
   let longDayNames = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
 
   let curDay = new Date();
-  curDay = new Date(
-    curDay.getFullYear(),
-    curDay.getMonth(),
-    curDay.getDate()
-  )
+  curDay.setHours(0, 0, 0, 0)
 
-  function DateAddTime(date, 
-    addDay = 0, 
-    addHour = 0, 
-    addMinute = 0,
-    addYear = 0, 
-    addMonth = 0, 
-  ) {
-    const outDate = new Date(date);
-    outDate.setFullYear(outDate.getFullYear() + addYear);
-    outDate.setMonth(outDate.getMonth() + addMonth);
-    outDate.setDate(outDate.getDate() + addDay);
-    outDate.setHours(outDate.getHours() + addHour);
-    outDate.setMinutes(outDate.getMinutes() + addMinute);
-    return outDate;
-  }
-
-  const [Columns, setColumns] = useState([
-    { id:`${DateAddTime(curDay, 0)}`, title: `${longDayNames[0]}`, children: [] },
-    { id:`${DateAddTime(curDay, 1)}`, title: `${longDayNames[1]}`, children: [] },
-    { id:`${DateAddTime(curDay, 2)}`, title: `${longDayNames[2]}`, children: [] },
-    { id:`${DateAddTime(curDay, 3)}`, title: `${longDayNames[3]}`, children: [] },
-    { id:`${DateAddTime(curDay, 4)}`, title: `${longDayNames[4]}`, children: [] },
-    { id:`${DateAddTime(curDay, 5)}`, title: `${longDayNames[5]}`, children: [] },
-    { id:`${DateAddTime(curDay, 6)}`, title: `${longDayNames[6]}`, children: [] },
-  ])
-
+  let weekStart = new Date(curDay)
+  weekStart.setDate(weekStart.getDate() - weekStart.getDay())
+  
   useEffect(() => {
     const fetchColumnEvents = async () => {
+
+      weekStart.setDate(weekStart.getDate() + timeChunk*7)
+      let weekEnd = new Date(weekStart)
+      weekEnd.setDate(weekEnd.getDate() + 7)
+
       setIsLoading(true);
       try {
-        const dayEvents = await GetCalendarEventsOnDay(curDateTime, DateAddTime(curDateTime, 7));
-        setColumnEvents(dayEvents);
-
-        Columns.map((column) => {
-          column.children = dayEvents
-            .filter((entry) => {
-              let entryDate = new Date(Date.parse(entry.startDateTime));
-              let startDate = new Date(
-                entryDate.getFullYear(),
-                entryDate.getMonth(),
-                entryDate.getDate()
-              )
-              return startDate == column.id;
-            })
-        })
-
+        setEvents(await GetCalendarEventsOnDay(weekStart, weekEnd))
+        
       } catch (error) {
         console.error("Error fetching events:", error);
         
@@ -118,16 +105,15 @@ function CalendarWeekDisplay({
     };
 
     fetchColumnEvents();
-  }, []);
+  }, [timeChunk]);
 
   function DisplayJsonEvent(eventAsJson) {
     //TODO: make this support multi-day spanning events
     eventAsJson = eventAsJson.eventAsJson;
 
-    let startTime = new Date(eventAsJson.startDateTime).getHours() 
-      + ( new Date(eventAsJson.startDateTime).getMinutes() / 60 );
-    let endTime = new Date(eventAsJson.endDateTime).getHours() 
-      + ( new Date(eventAsJson.endDateTime).getMinutes() / 60 );
+    let startTime = timeStringToHours(eventAsJson.startTime)
+    let endTime = timeStringToHours(eventAsJson.endTime)
+
     let timeLength = Math.abs(endTime - startTime)
 
     if (startTime > endTime) {
@@ -135,7 +121,7 @@ function CalendarWeekDisplay({
       startTime = endTime;
       endTime = foo;
     }
-
+    console.log("THIS IS THE EVENT THAT IS BEING POSTED:", eventAsJson)
     return(
       <DisplayEvent
         key = {eventAsJson.id}
@@ -148,21 +134,24 @@ function CalendarWeekDisplay({
       />
     )
   }
-
-  let columnIndex = -1;
+  console.log(columnEvents)
+  console.log(weekStart.toDateString())
   return (
     <div className="calendar-display">
       <CalendarDisplayColumns style={{ "--column-size": `${columnSize}%`, "--hour-size":`${HOUR_SCALE_IN_PX}px` }}>
-        {Columns.map((column) => {
-          columnIndex++;
+        {longDayNames.map((day, index) => {
+          let dayInLoop = new Date(weekStart)
+          dayInLoop.setDate( weekStart.getDate() + index )
+          
+
           return (
-            <DisplayEventColumn key={column.id} day_name={longDayNames[columnIndex]}>
+            <DisplayEventColumn key={dayInLoop.getDate()} day_name={day}>
               {isLoading ? (
                 <h1>loading</h1>
               ):(
-                column.children.map((columnEvent) => {
+                (columnEvents.get(dayInLoop.toDateString()) ?? []).map((columnEvent) => {
                   return(
-                    <DisplayJsonEvent eventAsJson={columnEvent} key={columnEvent.id}/>
+                    <DisplayJsonEvent eventAsJson={columnEvent}/>
                   )
                 })
               )}
@@ -185,6 +174,11 @@ function CalendarDisplayColumns({
       </div>
     </div>
   )
+}
+
+function timeStringToHours(timeString) {
+  const [hours, minutes] = timeString.split(":").map(Number);
+  return hours + minutes / 60;
 }
 
 function DisplayEventColumn({
@@ -221,4 +215,5 @@ function DisplayEvent({
       <div className="calendar-item-description">{description}</div>
     </div>
   )
+
 }

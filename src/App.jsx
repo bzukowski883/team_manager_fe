@@ -1,5 +1,6 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import WebSocketService from './services/WebSocketService.js';
 
 import "./styles/tokens.css"
 import "./styles/layout.css"
@@ -13,6 +14,13 @@ import SomethingWentWrong from './components/Error';
 function App() {
   const [UserLoggedIn, setUserLoggedIn] = useState(false)
 
+  const WSService = useRef(WebSocketService)
+  useEffect(() => {
+          WSService.current.connect();
+          return () => {
+              WSService.current.disconnect();
+          };
+      }, []);
   return (
     <BrowserRouter>
       <Routes>
