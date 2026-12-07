@@ -22,3 +22,13 @@
   color: inherit;
   text-decoration: inherit;
 }
+
+.active-sidebar-nav-button {
+  background-color: transparent;
+  color: var(--color-text)
+}
+
+.deactive-sidebar-nav-button {
+  background-color: transparent;
+  color: var(--color-text-muted)
+}

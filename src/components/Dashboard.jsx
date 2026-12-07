@@ -7,7 +7,7 @@ import "./../styles/mainComponent.css"
 import Header from './../components/Header';
 import SomethingWentWrong from "./../components/Error";
 import Calendar from "./../components/Calender";
-import Messages from "./../components/Messages";
+import MessagesTab from './messages/MessagesTab';
 
 export default function Dashboard({
     UserLoggedIn, // bool
@@ -29,7 +29,7 @@ export default function Dashboard({
                     </>,
                 Messages: 
                     <>
-                    <Messages/>
+                    <MessagesTab/>
                     {/* {() => setIcludeSidebarButton(true)} */}
                     </>,
                 JiraBoard: 
