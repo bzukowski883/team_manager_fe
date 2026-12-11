@@ -5,9 +5,9 @@ class WebSocketService {
     }
 
     connect() {
-        //defines the server location (origin of the page aka the reverse proxy)
         const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
 
+        //defines the server location (origin of the page aka the reverse proxy)
         this.socket = new WebSocket(
         `${protocol}//${window.location.host}/ws/`
         );
@@ -19,13 +19,15 @@ class WebSocketService {
 
         //this is called when a message is recieved from the server, and the switch determines what to do with it based on type
         this.socket.addEventListener("message", (event) => {
-            console.log(event)
-            const message = JSON.parse(event.data);
-            
-            console.log("Received:", message);
+            try {
+                const message = JSON.parse(event.data);
 
-            this.emit(message.type, message.data)
-            
+                console.log("Received:", message);
+
+                this.emit(message.type, message.data);
+            } catch (err) {
+                console.error("Invalid websocket message:", event.data);
+            }
         });
 
         //what happens on close
@@ -50,7 +52,7 @@ class WebSocketService {
     }
 
     disconnect() {
-        if (this.socket?.readyState === WebSocket.OPEN) {
+        if (this.socket && this.socket.readyState !== WebSocket.CLOSED) {
             this.socket.close();
         }
     }
@@ -61,6 +63,17 @@ class WebSocketService {
             this.listeners[key] = []
 
         this.listeners[key].push(callback)
+    }
+
+    //disable an old event listener
+    off(key, callback) {
+        if (!this.listeners[key]) return;
+
+        this.listeners[key] =
+            this.listeners[key].filter(
+                activeCallback =>
+                    activeCallback !== callback
+            );
     }
 
     //trigger an existing event listener
