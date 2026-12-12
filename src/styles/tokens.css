@@ -47,8 +47,8 @@
   --nav-button-size: 24px;
 
   /* Type scale & radius */
-  --font-body:      'Inter', system-ui, sans-serif; /* all body/UI text */
-  --font-display:   'Sora', system-ui, sans-serif;  /* page title, KPI numbers */
+  --font-body:      system-ui, sans-serif; /* all body/UI text */
+  --font-display:   system-ui, sans-serif;  /* page title, KPI numbers */
   --text-xs:        12px;   
   --text-sm:        14px;   
   --text-base:      16px;   
