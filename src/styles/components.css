@@ -13,6 +13,7 @@
 
   gap: var(--container-gap-base);
   padding: var(--container-padding-lg);
+  padding-top:0px;
 
   font-size: var(--text-base);
 
@@ -20,24 +21,31 @@
 }
 
 .floating-container {
-  position:absolute;
-  box-sizing: border-box;
+  position:fixed;
+  width: 500px;
+  height: 300px;
 
-  left: var(--position-left);
-  right: var(--position-right);
-  top: var(--position-top);
-  bottom: var(--position-bottom);
-  top: var(--position-top);
-  width: var(--size-x);
-  height: var(--size-y);
-
-  z-index: var(--z-floating-mid-1);
+  z-index: 99999999;
 }
 
+.exitButtonCreateWindow{
+  position: absolute;
+  right: 5px;
+  top: 25px;
+  border-radius: var(--corner-radius-sm);
+}
+.exitButtonCreateWindow:hover{
+  cursor:pointer;
+}
 /* to un-style the <Link> components */
 .unstyled-link {
   color: inherit;
   text-decoration: inherit;
+}
+
+.window-header{
+  text-align: center;
+  position: relative;
 }
 
 .link {
