@@ -15,7 +15,7 @@ export function useMessagesSync(activeChannelID, startMessageIndex, setIsLoading
       try {
         setMessages(await GetMessages(activeChannelID, startMessageIndex, NUM_OF_MESSAGES_TO_GET));
       } catch (error) {
-        console.error("Error fetching events:", error);
+        console.error("Error fetching messages:", error);
       } finally {
         setIsLoading(false);
       }

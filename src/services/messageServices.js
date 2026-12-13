@@ -8,9 +8,13 @@ import { fetchMessages, fetchMessageChannels } from "../api/messages";
  * @returns 
  */
 export async function GetMessages(channelID, startMessageIndex = 0, getMessageCount) {
-  let response = await fetchMessages(channelID, startMessageIndex, getMessageCount)
-  console.log(`response:`, response.data);
-  return response.data
+  try {
+    let response = await fetchMessages(channelID, startMessageIndex, getMessageCount);
+    console.log(`GetMessages response:`, response.data);
+    return response.data
+  } catch(error) {
+    console.error(`GARY: error while Getting Messages from channel: ${channelID}`, error)
+  }
 }
 
 export async function GetMessageChannels() {
