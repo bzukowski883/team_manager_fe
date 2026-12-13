@@ -6,9 +6,8 @@ import { useContext } from "react"
 import Sidebar from "./Sidebar";
 import CreateEventBox from "./CalEventCreation.jsx"
 import CalendarWeekDisplay from "./CalendarWeekDisplay.jsx"
-import { CalendarProvider, CalendarContext } from "../contexts/CalendarContext.jsx"
-import { EditEventContext } from "../contexts/CreateEventContext.jsx"
-import { EditEventProvider } from "../contexts/CreateEventContext.jsx"
+import { CalendarProvider } from "../contexts/CalendarContext.jsx"
+import { EditEventProvider, EditEventContext } from "../contexts/CreateEventContext.jsx"
 
 export default function CalendarWrapper() {
   return (
