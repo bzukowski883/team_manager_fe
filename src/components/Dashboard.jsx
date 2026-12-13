@@ -18,6 +18,7 @@ export default function Dashboard({
 
     return (
         <div className="page-shell">
+        <header className="page-header"><Header currentScreen={currentScreen} IcludeSidebarButton={IcludeSidebarButton}/></header>
         <main className="page-main-body">
             {
                 {
@@ -40,7 +41,6 @@ export default function Dashboard({
                 }[currentScreen] || <SomethingWentWrong/>
             }
         </main>
-        <header className="page-header"><Header currentScreen={currentScreen} IcludeSidebarButton={IcludeSidebarButton}/></header>
     </div>
     )
 }

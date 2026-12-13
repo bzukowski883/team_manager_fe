@@ -2,98 +2,83 @@ import "../styles/tokens.css"
 import "../styles/mainComponent.css"
 import "../styles/components.css"
 import "../styles/calendar.css"
-import { createCalendarEvent } from "../services/calendarservices"
-import { useEffect, useState } from "react"
+import { createCalendarEvent, updateCalendarEvent, deleteCalendarEvent } from "../services/calendarservices.js"
+import { useEffect, useContext , useRef } from "react"
+import { CalendarContext } from "../contexts/CalendarContext.jsx"
+import { EditEventContext } from "../contexts/CreateEventContext.jsx"
+import Draggable from "react-draggable";
 
-/** this is the floating and at some point draggable window that lets you create an event.
- * @param {string} [param0.posX='auto'] - The position from the left of the screen.
- * @param {string} [param0.posRight='100px'] - The position from the right of the screen.
- * @param {string} [param0.posY='100px'] - The position from the top of the screen.
- * @param {string} [param0.posBottom='auto'] - The position from the bottom of the screen.
- * @param {string} [param0.sizeX='fit-content'] - The horizontal size of the window.
- * @param {string} [param0.sizeY=`fit-content`] - The vertical size of the window.
-*/
 export default function CreateEventBox({
-  posX: posLeft = 'auto',
-  posRight = '100px',
-  posY: posTop = '100px',
-  posBottom = 'auto',
   sizeX = 'fit-content', 
   sizeY = `fit-content`,
 }) {
-  /** This is what stores the data for the new event. */
-  const [newEventData, setNewEventData] = useState({
-    title: '',
-    description: '',
-    color: "var(--color-blue)",
-    startDate: new Date(),
-    startTime: new Date(),
-    // endDate: new Date(),
-    endTime: new Date(),
-  })
+  const {viewEditEvent,
+        setViewEditEvent,
+        editingEventData,
+        setEditingEventData,
+        openEditor,
+        closeEditor,
+        resetEditor,
+        handleDataChange,
+        handleDateClick,
+        handleEventSubmit} = useContext(EditEventContext)
 
-  /** run when the creat button is pressed. */
-  async function handleEventSubmit(e) {
-    e.preventDefault(); // Prevents the browser from reloading the page
-
-    let response = await createCalendarEvent(newEventData)
-
-    console.log(response)
-  };
-
-  /** Handels when any of the form values change and updates the new event data object. */ 
-  const handelChange = (e) => {
-    const { name, value } = e.target
-    console.log(`handelChange[`, name, `]:`, value)
-    setNewEventData((prev) => ({
-      ...prev,
-      [name]: value
-    }));
-  };
+  const nodeRef = useRef(null)
 
   return (
-    <div className="floating-container" style={{
-      "--position-right":posRight,
-      "--position-left":posLeft,
-      "--position-top":posTop,
-      "--position-bottom":posBottom,
-      "--size-x":sizeX,
-      "--size-y":sizeY,
-      }}>
-      <div className="box-container">
-        <form onSubmit={handleEventSubmit} className="create-event-form">
-          <h1>Create Event</h1>
-          <input 
-            id="title" 
-            name="title"
-            required 
-            placeholder="Add Title" 
-            className="create-event-form-item"
-            onChange={handelChange}
-          />
-          <textarea 
-            id="description"
-            name="description" 
-            placeholder="Add description" 
-            className="create-event-form-item-description"
-            onChange={handelChange}
-          />
-          <ColorChoices 
-            name="color"
-            onChange={handelChange} 
-            style={{ "borderColor":newEventData.color, }} 
-          />
-          <div className="create-event-form-item-row">
-            <input name="startDate" type="date" required className="create-event-form-time" onChange={handelChange}/>
+    <Draggable nodeRef={nodeRef} handle=".window-header">
+      <div className="floating-container" style={{
+        "--size-x":sizeX,
+        "--size-y":sizeY,
+        }}
+        ref={nodeRef}>
+        <div className="box-container">
+            <div className="window-header">
+            <h1>Create Event</h1> <button onClick={() => closeEditor()} className="exitButtonCreateWindow">X</button>
+            </div>
+          <form onSubmit={handleEventSubmit} className="create-event-form">
+            <input 
+              id="title" 
+              name="title"
+              required 
+              placeholder="Add Title" 
+              className="create-event-form-item"
+              onChange={handleDataChange}
+              value={editingEventData.title}
+            />
+            <textarea 
+              id="description"
+              name="description" 
+              placeholder="Add description" 
+              className="create-event-form-item-description"
+              onChange={handleDataChange}
+              value={editingEventData.description}
+            />
+            <ColorChoices 
+              name="color"
+              onChange={handleDataChange} 
+              style={{ "borderColor":editingEventData.color, }} 
+              value={editingEventData.color}
+            />
+            <div className="create-event-form-item-row">
+              <input name="startDate" type="date" required className="create-event-form-time" onChange={handleDataChange}  value={editingEventData.startDate}/>
+              :
+              <input name="startTime" type="time" required className="create-event-form-time" onChange={handleDataChange} value={editingEventData.startTime}/>
+              to
+              <input name="endTime" type="time" required className="create-event-form-time" onChange={handleDataChange} value={editingEventData.endTime}/>
+            </div>
+            {editingEventData.id == '' ? 
+            <button id="create" type="submit" className="create-event-form-submit-button">+ Create event</button>
             :
-            <input name="startTime" type="time" required className="create-event-form-time" onChange={handelChange}/>
-            to
-            <input name="endTime" type="time" required className="create-event-form-time" onChange={handelChange}/>
-          </div>
-          <button type="submit" className="create-event-form-submit-button">+ Create event</button>
-        </form>
+            <>
+              <button id="update" type="submit" className="create-event-form-submit-button">Update Event</button>
+              <button id="delete" type="submit" className="create-event-form-submit-button">Remove Event</button>
+            </>
+            }
+          </form>
+        </div>
       </div>
-    </div>
+    </Draggable>
   )
 }
 
