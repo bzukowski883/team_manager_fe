@@ -1,9 +1,10 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import { Link } from "react-router-dom";
 
 import "../styles/tokens.css"
 import "../styles/components.css"
 import "../styles/header.css"
+import { AuthContext } from '../contexts/AuthContext';
 
 
 function Header({
@@ -12,6 +13,7 @@ function Header({
   IncludeNavBar = true,
   currentScreen, // for the screen navigation bar
 }) {
+  const { displayName } = useContext(AuthContext)
   const navPages = ["Calendar", "Messages", "JiraBoard"]
 
   return (
@@ -48,6 +50,10 @@ function Header({
         </div>
         <div className="header-right"></div>
       </div>
+      <h1
+      style={{
+        alignSelf: 'center'
+      }}>{displayName}</h1>
       <div className="header-account-display">
         <Link to="/sign-in">
           <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Windows_10_Default_Profile_Picture.svg/960px-Windows_10_Default_Profile_Picture.svg.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=thumbnail&_=20221210150350" alt="Profile Picture"/>

@@ -17,7 +17,6 @@ export function CalendarProvider({ children }) {
         return start;
     });
     const columnEvents = useMemo(() => {
-        console.log("EVENTS: ",events)
         return Map.groupBy(
             events,
             ({ startDate }) => startDate

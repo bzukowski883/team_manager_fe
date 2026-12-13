@@ -1,18 +1,46 @@
-import { Link, NavLink } from "react-router-dom";
+import { Link, NavLink, useNavigate } from "react-router-dom";
+import { useContext, useState } from "react";
 
 import "./../styles/tokens.css"
 import "./../styles/login.css"
 import LogoMedium from "./Logo";
+import { AuthContext } from "../contexts/AuthContext";
+import { submitUserLogIn } from "../services/AuthServices";
 
 /** The page that contains the log in form. 
  * - Browser window does not reload on submit.
  * - Functions as its own page without the header and sidebar.
  * */
 export default function Login() {
-  function handelSubmit(e) {
-    e.preventDefault(); // Prevents the browser from reloading the page
-    //TODO: add functionality
-    console.log(`Submit sign up form`)
+  const { setUserData } = useContext(AuthContext)
+  const navigate = useNavigate();
+  let [result, setResult] = useState(false)
+
+  let usernameTaken = false
+  async function handelSubmit(e) {
+    console.log(`Submit log in form`)
+    result = false
+    e.preventDefault();
+
+
+    console.log("1!")
+    const form = e.target;
+
+    console.log("2!")
+    const username = form["username-input"].value;
+    const password = form["password-input"].value;
+
+    console.log("almost!")
+    try{
+      const response = await submitUserLogIn({username, password})
+      console.log(response)
+      setUserData(response.displayname, response.refreshtoken, response.accesstoken)
+      navigate("/calendar")
+    }catch(err){
+      console.log(err)
+      setResult(err.response.data.message)
+    }
+    
   };
 
   return (
