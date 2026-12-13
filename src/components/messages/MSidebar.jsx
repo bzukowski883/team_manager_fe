@@ -1,33 +1,33 @@
-import { useState } from 'react';
+import { useContext, useState } from 'react';
 import Sidebar from '../Sidebar';
 
 import "../../styles/tokens.css"
 import "../../styles/components.css"
 import "../../styles/sidebar.css"
+import { MessagesContext } from '../../contexts/MessageContext';
 
 
 /** This is the sidebar for the message tab
  * 
  * The user can select the active channel with `channel nav buttons`
  */
-export default function MessagesSidebar({
-  activeChannel,
-  setActiveChannel
-}) {
+export default function MessagesSidebar() {
+  const {LoadedChannels, activeChannelID, setActiveChannelID} = useContext(MessagesContext)
+
   // this triggers everytime one of the channel nave buttons are pressed
   function handelClick(channel) {
-    setActiveChannel(channel.id)
+    setActiveChannelID(channel.id)
     console.log(`handelClick:`, channel)
   }
 
   return (
     <Sidebar>
       <h2>Project 1</h2>
-      {debugLoadedChannels.map((channel) => (
+      {LoadedChannels.map((channel) => (
         <button 
           onClick={() => handelClick(channel)} 
           key={channel.id}
-          className={activeChannel === channel.id ? 'active-sidebar-nav-button' : 'deactive-sidebar-nav-button'}
+          className={activeChannelID === channel.id ? 'active-sidebar-nav-button' : 'deactive-sidebar-nav-button'}
         >{channel.displayName}</button>
       ))
       }
@@ -35,18 +35,3 @@ export default function MessagesSidebar({
   )
 }
 
-//TODO: replace with non-temp 
-const debugLoadedChannels = [
-  {
-    id: "0001",
-    displayName: "General"
-  },
-  {
-    id: "0002",
-    displayName: "Issues"
-  },
-  {
-    id: "0003",
-    displayName: "Off Topic"
-  },
-];
