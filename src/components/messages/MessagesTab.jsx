@@ -8,17 +8,19 @@ import Sidebar from "../Sidebar";
 import SomethingWentWrong from "../Error";
 import MessagesSidebar from "./MSidebar";
 import { MessagesContext, MessagesProvider } from "../../contexts/MessageContext";
+import MessagesDisplayColumn from "./MChannel";
 
 /** This contains the whole messages tab. This is the parent of everything else to do with messages. */
 export default function MessagesTab() {
 
   return (
-    <MessagesProvider>
-      <div className="main-window">
+    <div className="main-window">
+      <MessagesProvider>
         <MessagesSidebar/>
-        <SomethingWentWrong errorTitle="This page has not been finished" errorMessage="The Messages page is still being worked on :/"/>
-      </div>
-    </MessagesProvider>
+        <MessagesDisplayColumn/>
+        {/* <SomethingWentWrong errorTitle="This page has not been finished" errorMessage="The Messages page is still being worked on :/"/> */}
+      </MessagesProvider>
+    </div>
   )
 }
 

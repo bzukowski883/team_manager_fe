@@ -7,10 +7,28 @@ export async function fetchMessages(ChannelID, startMessageIndex, getMessageCoun
       return {
         "data":[
           {
-            id: "71832943",
+            id: "8832190",
             channelID: "0001",
             date: "",
-            message: "Wow look a message"
+            message: "a first message!"
+          },
+          {
+            id: "54i9231",
+            channelID: "0001",
+            date: "",
+            message: "a diffrent message?!?!"
+          },
+          {
+            id: "523dsra",
+            channelID: "0001",
+            date: "",
+            message: "another message!"
+          },
+          {
+            id: "542179603",
+            channelID: "0001",
+            date: "",
+            message: "a fourth message!"
           },
         ]
       }
@@ -18,16 +36,10 @@ export async function fetchMessages(ChannelID, startMessageIndex, getMessageCoun
       return {
         "data":[
           {
-            id: "8832190",
+            id: "71832943",
             channelID: "0002",
             date: "",
-            message: "a first message!"
-          },
-          {
-            id: "54i9231",
-            channelID: "0002",
-            date: "",
-            message: "a diffrent message?!?!"
+            message: "Wow look a message"
           },
         ]
       }

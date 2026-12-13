@@ -24,11 +24,11 @@ export function MessagesProvider({ children }) {
 
   // this defaults the activeChannelID to the first loaded channel if its empty, only runs when LoadedChannels is updated
   useEffect(() => {
-    if (activeChannelID === "") {
+    if (activeChannelID === "" && LoadedChannels.length >= 1) {
       try {
         setActiveChannelID(LoadedChannels[0].id)
       } catch(error) {
-        console.error("Error setting default active channel:", error);
+        console.error("Error setting default active channel:", error, LoadedChannels);
       }
     }
   }, [LoadedChannels])

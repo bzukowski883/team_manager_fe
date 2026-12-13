@@ -1,0 +1,12 @@
+.messages-display-column {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: scroll;
+
+  gap: 5px;
+
+  width: stretch;
+}
+.display-message {
+  background-color: var(--color-surface-2);
+}
