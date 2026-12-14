@@ -69,3 +69,41 @@
 .message-menu {
   width: 40px;
 }
+
+.create-message-box {
+  display: flex;
+  flex-direction: row;
+
+  width: stretch;
+
+  background-color: var(--color-bg-2);
+
+  border-radius: 1000px;
+
+  padding: var(--container-padding-sm);
+  margin: var(--container-padding-base);
+}
+.create-message-box button {
+  background-color: var(--color-primary);
+  border: transparent;
+
+  padding: var(--container-padding-base);
+  border-radius: 1000px;
+}
+.message-input-box {
+  flex: 1 1 0;
+
+  background-color: transparent;
+
+  border: transparent;
+  border-style: solid;
+ 
+  margin-left: var(--container-padding-base);
+  /* border-top-left-radius: 1000px; */
+  /* border-bottom-left-radius: 1000px; */
+}
+.message-input-box:hover {
+  border-bottom: var(--color-text-muted);
+  border-style: solid;
+
+}

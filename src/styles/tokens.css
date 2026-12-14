@@ -1,6 +1,7 @@
 :root {
   /* Colors */
   --color-bg: #303131; /* page background */
+  --color-bg-2: #444646; /* page background */
   --color-surface: #121213; /* sidebar, headerbar */
   --color-surface-2:	#17171e;	/* cards, table */
   --color-surface-hover:	#1b1b1b5d;	/* cards, table */
