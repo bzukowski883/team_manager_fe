@@ -13,5 +13,5 @@ export async function updateCalendarEventAPI(data){
 }
 
 export async function deleteCalendarEventAPI(data){
-    return await axios.post("/api/calendar/delete", {id: data})
+    return await axios.post("/api/calendar/delete", data)
 }

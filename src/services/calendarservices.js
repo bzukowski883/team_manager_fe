@@ -7,8 +7,7 @@ import { fetchCalendarEventsByDate, createCalendarEventAPI, updateCalendarEventA
  * @returns 
  */
 export async function getCalendarEventsOnDay(fromDate, toDate) {
-    let response = await fetchCalendarEventsByDate(fromDate, toDate)
-    console.log(`response:`, response.data);
+    let response = await fetchCalendarEventsByDate({fromDate, toDate})
     return response.data
 }
 
@@ -20,7 +19,6 @@ export async function getCalendarEventsOnDay(fromDate, toDate) {
 export async function createCalendarEvent(data){
     delete data.id
     let confirmation = await createCalendarEventAPI(data)
-    console.log(`response: `, confirmation)
     return confirmation
 }
 
@@ -32,7 +30,6 @@ export async function createCalendarEvent(data){
  */
 export async function updateCalendarEvent(data){
     let confirmation = await updateCalendarEventAPI(data)
-    console.log(`response: `, confirmation)
     return confirmation
 }
 
@@ -44,6 +41,5 @@ export async function updateCalendarEvent(data){
  */
 export async function deleteCalendarEvent(data){
     let confirmation = await deleteCalendarEventAPI(data)
-    console.log(`response: `, confirmation)
     return confirmation
 }
