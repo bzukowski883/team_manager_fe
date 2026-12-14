@@ -1,7 +1,7 @@
 import axios from "axios"
 
 export async function fetchCalendarEventsByDate(fromDate, toDate) {
-    return await axios.get("/api/calendar")
+    return await axios.post("/api/calendar")
 }
 
 export async function createCalendarEventAPI(data){

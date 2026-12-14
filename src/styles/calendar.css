@@ -83,7 +83,8 @@
   grid-template-areas: 
   "title title"
   "descr descr"
-  "startTime endTime ";
+  "startTime endTime "
+  "created created";
 
   grid-template-columns: 50% 50%;
 
@@ -103,6 +104,14 @@
 }
 .calendar-item-description {
   grid-area: descr;
+  font-size: var(--text-default);
+  
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.calendar-item-created {
+  grid-area: created;
   font-size: var(--text-default);
   
   overflow: hidden;

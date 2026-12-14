@@ -5,6 +5,16 @@ class WebSocketService {
     }
 
     connect() {
+        if (
+            this.socket &&
+            (
+                this.socket.readyState === WebSocket.OPEN ||
+                this.socket.readyState === WebSocket.CONNECTING
+            )
+        ) {
+            return;
+        }
+        
         const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
 
         //defines the server location (origin of the page aka the reverse proxy)
@@ -15,6 +25,9 @@ class WebSocketService {
         //attempts to open the socket
         this.socket.addEventListener("open", () => {
             console.log("Connected");
+            this.ping = setInterval(() => {
+                this.send("ping", {});
+            }, 30000);
         });
 
         //this is called when a message is recieved from the server, and the switch determines what to do with it based on type
@@ -37,6 +50,11 @@ class WebSocketService {
                 "code:", event.code,
                 "reason:", event.reason,
                 "clean:", event.wasClean);
+
+                clearInterval(this.ping);
+                setTimeout(() => {
+                    this.connect();
+                }, 500);
             });
 
         this.socket.addEventListener("error", (err) => {

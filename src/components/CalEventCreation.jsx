@@ -34,7 +34,7 @@ export default function CreateEventBox({
         ref={nodeRef}>
         <div className="box-container">
             <div className="window-header">
-            <h1>Create Event</h1> <button onClick={() => closeEditor()} className="exitButtonCreateWindow">X</button>
+            { editingEventData.id ? <h1>Edit Event</h1> : <h1>Create Event</h1> }<button onClick={() => closeEditor()} className="exitButtonCreateWindow">X</button>
             </div>
           <form onSubmit={handleEventSubmit} className="create-event-form">
             <input 

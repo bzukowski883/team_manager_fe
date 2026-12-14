@@ -39,7 +39,8 @@ function Header({
       </div>
       <h1
       style={{
-        alignSelf: 'center'
+        textAlign: 'right',
+        width: '300px'
       }}>{displayName}</h1>
       <div className="header-account-display">
         <Link to="/sign-in">
