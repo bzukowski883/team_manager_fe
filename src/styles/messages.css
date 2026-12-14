@@ -1,3 +1,10 @@
+.display-channel {
+  display: flex;
+  flex-direction: column-reverse;
+
+  height: stretch;
+  width: stretch;
+}
 .messages-display-column {
   display: flex;
   flex-direction: column-reverse;
