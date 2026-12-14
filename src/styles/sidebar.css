@@ -2,13 +2,14 @@
 .sidebar {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: var(--container-gap-base);
 
   align-content: flex-start;
 
   height: 100%;
+  width: 200px;
 
-  padding-right: var(--sidebar-content-margin);
+  /* padding-right: var(--sidebar-content-margin); */
   padding-left: var(--sidebar-content-margin);
 
   background-color: var(--color-surface);
@@ -16,6 +17,9 @@
 }
 .sidebar img {
   align-self: center;
+}
+.sidebar h2 {
+  font-family: var(--font-display);
 }
 
 .unstyled-link {
@@ -25,10 +29,24 @@
 
 .active-sidebar-nav-button {
   background-color: transparent;
-  color: var(--color-text)
+  background-color: var(--color-bg);
+
+  border-top-left-radius: 1000px;
+  border-bottom-left-radius: 1000px;
+
+  border-color: transparent;
+
+  color: var(--color-text);
+
+  font-size: var(--text-base);
+  font-weight: var(--font-weight-medium);
 }
 
 .deactive-sidebar-nav-button {
   background-color: transparent;
-  color: var(--color-text-muted)
+  color: var(--color-text-muted);
+
+  border-color: transparent;
+  font-size: var(--text-base);
+
 }
