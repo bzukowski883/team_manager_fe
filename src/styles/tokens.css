@@ -6,6 +6,7 @@
   --color-surface-2:	#17171e;	/* cards, table */
   --color-surface-hover:	#1b1b1b5d;	/* cards, table */
   --color-border:	#707274;	/* hairlines, dividers */
+  --color-text-highlighted:	#e5eefc;	/* primary text */
   --color-text:	#dadcdf;	/* primary text */
   --color-text-muted:	#878d92;	/* secondary text, labels */
   --color-primary:	#275de6; /* nav item, links, primary button */

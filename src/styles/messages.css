@@ -90,6 +90,9 @@
   padding: var(--container-padding-base);
   border-radius: 1000px;
 }
+.create-message-box button:hover {
+  background-color: var(--color-primary-hover);
+}
 .message-input-box {
   flex: 1 1 0;
 

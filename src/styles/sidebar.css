@@ -41,6 +41,9 @@
   font-size: var(--text-base);
   font-weight: var(--font-weight-medium);
 }
+.active-sidebar-nav-button:hover {
+  color: var(--color-text-highlighted);
+}
 
 .deactive-sidebar-nav-button {
   background-color: transparent;
@@ -49,4 +52,8 @@
   border-color: transparent;
   font-size: var(--text-base);
 
+}
+.deactive-sidebar-nav-button:hover {
+  color: var(--color-text);
+  
 }
