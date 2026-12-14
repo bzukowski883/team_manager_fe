@@ -90,7 +90,7 @@
 }
 .header-nav-button {
   background-color: transparent;
-  color: var(--color-primary);
+  color: var(--color-text-muted);
 }
 .header-nav-button-active{
   background-color: var(--color-bg);

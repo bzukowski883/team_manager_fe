@@ -26,10 +26,9 @@ function App() {
       <BrowserRouter>
         <Routes>
           <Route element={<ProtectedRoute />}>
-            <Route path="/" element={<Dashboard currentScreen="Calendar" />} />
-            <Route path="/Calendar" element={<Dashboard currentScreen="Calendar" />} />
-            <Route path="/Messages" element={<Dashboard currentScreen="Messages" />} />
-            <Route path="/JiraBoard" element={<Dashboard currentScreen="JiraBoard" />} />
+            <Route path="/" element={<Dashboard currentScreen="calendar" />} />
+            <Route path="/calendar" element={<Dashboard currentScreen="calendar" />} />
+            <Route path="/messages" element={<Dashboard currentScreen="messages" />} />
           </Route>
           <Route path="/sign-in" element={<Login/>}/>
           <Route path="/sign-up" element={<Signup/>}/>
