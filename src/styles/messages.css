@@ -1,0 +1,112 @@
+.display-channel {
+  display: flex;
+  flex-direction: column-reverse;
+
+  height: stretch;
+  width: stretch;
+}
+.messages-display-column {
+  display: flex;
+  flex-direction: column-reverse;
+  overflow-y: scroll;
+
+  gap: 5px;
+
+  width: stretch;
+}
+.inner-messages-display-column {
+  display: flex;
+  flex-direction: column;
+  
+  gap: 5px;
+  width: stretch;
+}
+.display-message {
+  display: flex;
+  flex-direction: row;
+
+  gap: var(--container-gap-base);
+
+  background-color: transparent;
+
+  padding: var(--container-gap-sm);
+
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+}
+.display-message:hover {
+  background-color: var(--color-surface-hover);
+}
+.main-message-area {
+  width: 100%;
+}
+
+.message-header {
+  display: flex;
+  flex-direction: row;
+  gap: var(--container-gap-xl);
+}
+.username-display {
+  color: var(--color-text-muted);
+  font-size: var(--text-base);
+
+}
+.date-display {
+  display: flex;
+  flex-direction: row;
+
+  align-self: center;
+
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-light);
+}
+.pfp-bounds {
+  width: 50px;
+  overflow: hidden;
+}
+
+.message-menu {
+  width: 40px;
+}
+
+.create-message-box {
+  display: flex;
+  flex-direction: row;
+
+  width: stretch;
+
+  background-color: var(--color-bg-2);
+
+  border-radius: 1000px;
+
+  padding: var(--container-padding-sm);
+  margin: var(--container-padding-base);
+}
+.create-message-box button {
+  background-color: var(--color-primary);
+  border: transparent;
+
+  padding: var(--container-padding-base);
+  border-radius: 1000px;
+}
+.create-message-box button:hover {
+  background-color: var(--color-primary-hover);
+}
+.message-input-box {
+  flex: 1 1 0;
+
+  background-color: transparent;
+
+  border: transparent;
+  border-style: solid;
+ 
+  margin-left: var(--container-padding-base);
+  /* border-top-left-radius: 1000px; */
+  /* border-bottom-left-radius: 1000px; */
+}
+.message-input-box:hover {
+  border-bottom: var(--color-text-muted);
+  border-style: solid;
+
+}

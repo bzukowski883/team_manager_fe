@@ -82,6 +82,7 @@ export default function CreateEventBox({
   )
 }
 
+/** The color dropdown component for choosing event colors */
 function ColorChoices({style, onChange, name, }) {
   
   const options = [

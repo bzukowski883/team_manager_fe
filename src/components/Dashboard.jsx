@@ -7,37 +7,35 @@ import "./../styles/mainComponent.css"
 import Header from './../components/Header';
 import SomethingWentWrong from "./../components/Error";
 import Calendar from "./../components/Calender";
-import Messages from "./../components/Messages";
+import MessagesTab from './messages/MessagesTab';
 
 export default function Dashboard({
-    UserLoggedIn, // bool
     currentScreen, 
 }) {
-    // const [currentScreen, setCurrentScreen] = useState("Calendar");
     const [IcludeSidebarButton, setIcludeSidebarButton] = useState(false)
+    const loadedTabs = [
+        {
+            id:"calendar",
+            displayName: "Calendar"
+        },
+        {
+            id:"messages",
+            displayName: "Messages"
+        },
+    ];
 
+    console.log(`Dashboard: loadedTabs:`, loadedTabs);
+    
     return (
         <div className="page-shell">
-        <header className="page-header"><Header currentScreen={currentScreen} IcludeSidebarButton={IcludeSidebarButton}/></header>
+        <header className="page-header"><Header currentScreen={currentScreen} loadedTabs={loadedTabs} IcludeSidebarButton={IcludeSidebarButton}/></header>
         <main className="page-main-body">
             {
                 {
-                Calendar: 
-                    <>
+                calendar: 
                     <Calendar/>,
-                    {/* {() => setIcludeSidebarButton( true )} */}
-                    
-                    </>,
-                Messages: 
-                    <>
-                    <Messages/>
-                    {/* {() => setIcludeSidebarButton(true)} */}
-                    </>,
-                JiraBoard: 
-                    <div className="main-window">
-                        {/* {() => setIcludeSidebarButton(false)} */}
-                        <SomethingWentWrong errorTitle="This page has not been finished" errorMessage="The Jira Board page is still being worked on :/"/>
-                    </div>,
+                messages: 
+                    <MessagesTab/>
                 }[currentScreen] || <SomethingWentWrong/>
             }
         </main>

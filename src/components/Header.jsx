@@ -8,24 +8,17 @@ import { AuthContext } from '../contexts/AuthContext';
 
 
 function Header({
-  UserLoggedIn, // bool
-  IcludeSidebarButton = false, 
-  IncludeNavBar = true,
+  loadedTabs,
   currentScreen, // for the screen navigation bar
 }) {
   const { displayName } = useContext(AuthContext)
-  const navPages = ["Calendar", "Messages", "JiraBoard"]
+  const navPages = ["Calendar", "Messages"]
+
+  console.log(`loadedTabs:`, loadedTabs);
+  console.log(`currentScreen:`, currentScreen);
 
   return (
     <div className="header">
-      <div className="header-sidebar-button">
-        {IcludeSidebarButton ? 
-          <button>
-            <svg focusable="false" viewBox="0 0 24 24" width="24" height="24" fill="var(--color-text)"> <path d="M3 18h18v-2H3v2zm0-5h18v-2H3v2zm0-7v2h18V6H3z"></path></svg>
-          </button> :
-          <></>
-        }
-      </div>
       <div className="header-nav-bar">
         <Link className="unstyled-link" to="/">
           <div className="header-left">
@@ -34,19 +27,13 @@ function Header({
           </div>
         </Link>
         <div className="header-middle">
-          {IncludeNavBar ?
-          // shows nav buttons
-            navPages.map((navPage, index) => (
-              <Link className="unstyled-link" to={"./../" + navPage} key={navPage}>
-                <button className={currentScreen == navPage ? "header-nav-button-active" : "header-nav-button"}>
-                  {navPage}
-                </button>
-              </Link>
-            ))
-            :
-          // hides nav buttons
-            <></>
-          }
+          {loadedTabs.map((navPage) => (
+            <Link className="unstyled-link" to={"./../" + navPage.id} key={navPage.id}>
+              <button className={currentScreen === navPage.id ? "header-nav-button-active" : "header-nav-button"}>
+                {navPage.displayName}
+              </button>
+            </Link>
+          ))}
         </div>
         <div className="header-right"></div>
       </div>

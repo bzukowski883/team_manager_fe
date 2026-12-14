@@ -69,3 +69,33 @@
 
   padding: var(--container-padding-sm);
 }
+
+/* when put into a flexbox can push each side to the edge of the box */
+.expanding-divider {
+  flex: 1 1 0;
+}
+
+.dropdown-menu {
+  width: fit-content;
+  height: fit-content;
+
+  --svg-color: rgb(from var(--color-text-muted) r g b / 0.25);
+}
+.dropdown-menu:hover{
+  --svg-color: var(--color-text);
+}
+.open-dropdown-menu .MuiPaper-root{
+  background-color: var(--color-surface-2); 
+}
+.open-dropdown-menu li{
+  color: var(--color-text);
+  font-size: var(--text-base);
+}
+.open-dropdown-menu button {
+  background-color: transparent;
+  border-color: transparent;
+}
+.open-dropdown-menu button {
+  background-color: transparent;
+  border-color: transparent;
+}
