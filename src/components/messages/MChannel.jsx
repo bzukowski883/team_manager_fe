@@ -17,14 +17,16 @@ export default function MessagesDisplayColumn() {
     <div className="display-channel">
       <CreateMessageBox/>
       <div className="messages-display-column">
-        {isLoading
-        ? ( <h1>loading</h1> )
-        : messages?.map((message, index) => {
-            return(
-              <DisplayMessage1 message={message} key={index}/>
-            )
-          })
-        }
+        <div className="inner-messages-display-column">
+          {isLoading
+          ? ( <h1>loading</h1> )
+          : messages?.map((message, index) => {
+              return(
+                <DisplayMessage1 message={message} key={index}/>
+              )
+            })
+          }
+        </div>
       </div>
     </div>
   );
