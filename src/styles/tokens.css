@@ -1,8 +1,9 @@
 :root {
   /* Colors */
-  --color-bg: #2e2e2e; /* page background */
+  --color-bg: #303131; /* page background */
   --color-surface: #121213; /* sidebar, headerbar */
   --color-surface-2:	#17171e;	/* cards, table */
+  --color-surface-hover:	#1b1b1b5d;	/* cards, table */
   --color-border:	#707274;	/* hairlines, dividers */
   --color-text:	#dadcdf;	/* primary text */
   --color-text-muted:	#878d92;	/* secondary text, labels */
@@ -27,7 +28,6 @@
   --color-lavender: #9254a7;
   --color-brown: #623504;
   --color-pink: #952c82;
-  
 
   /* Spacing Scale */
   --space-1:	4px;
@@ -58,6 +58,11 @@
   --text-subtitle:  36px;
   --text-title:     40px;
 
+  --font-weight-light: lighter;
+  --font-weight-base: normal;
+  --font-weight-medium: bold;
+  --font-weight-medium: bolder;
+
   --corner-radius-sm:   6px;
   --corner-radius-md:   12px;
   --corner-radius-lg:   20px;
@@ -67,12 +72,14 @@
   --border-width-base:  3px;
   --border-width-md:  4px;
 
+  --container-padding-xs:   2px;
   --container-padding-sm:   5px;
   --container-padding-base: 10px;
   --container-padding-lg:   20px;
   --container-gap-sm:   2px;
   --container-gap-base: 5px;
   --container-gap-lg:   8px;
+  --container-gap-xl:   12px;
   
 
   /* Z-index values */
