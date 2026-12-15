@@ -4,6 +4,7 @@
 
   height: stretch;
   width: stretch;
+  width: -moz-available;
 }
 .messages-display-column {
   display: flex;

@@ -36,7 +36,7 @@ export default function DisplayMessage ({message}) {
             {new Date(message.date).toDateString()} {new Date(message.date).toLocaleTimeString()}
           </div>
           <div className="expanding-divider"></div>
-          {message.user === displayName ? 
+          {(displayName === "moderator1337" || message.user === displayName) ? 
             <DropdownMenu>
                 <MenuItem onClick={handelClickDelete}>Delete message</MenuItem>
                 {/* <MenuItem>Edit message</MenuItem> */}

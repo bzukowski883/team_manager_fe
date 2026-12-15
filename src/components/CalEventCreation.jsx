@@ -34,7 +34,7 @@ export default function CreateEventBox({
         ref={nodeRef}>
         <div className="box-container">
             <div className="window-header">
-            <h1>Create Event</h1> <button onClick={() => closeEditor()} className="exitButtonCreateWindow">X</button>
+            { editingEventData.id ? <h1>Edit Event</h1> : <h1>Create Event</h1> }<button onClick={() => closeEditor()} className="exitButtonCreateWindow">X</button>
             </div>
           <form onSubmit={handleEventSubmit} className="create-event-form">
             <input 
@@ -83,7 +83,7 @@ export default function CreateEventBox({
 }
 
 /** The color dropdown component for choosing event colors */
-function ColorChoices({style, onChange, name, }) {
+function ColorChoices({style, onChange, name, value}) {
   
   const options = [
     { value: "var(--color-blue)",       label: "Blue" },
@@ -100,7 +100,13 @@ function ColorChoices({style, onChange, name, }) {
   ]
 
   return (
-    <select name={name} onChange={onChange} style={style} className="create-event-form-color-dropdown">
+    <select name={name} 
+      onChange={onChange} 
+      style={style} 
+      className="create-event-form-color-dropdown" 
+      defaultValue={value} 
+      value={value}
+    >
       {options.map((colorOption) => (
         <option key={colorOption.label} value={colorOption.value} style={{ 
           color:colorOption.value

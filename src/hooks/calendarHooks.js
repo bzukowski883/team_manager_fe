@@ -5,8 +5,11 @@ import WSService from "../services/WebSocketService";
 //this is the fetch for the db data
 export function useCalendarSync(weekStart, setIsLoading, setEvents){
 
+
     //fetches all user data from the db
     useEffect(() => {
+        
+        console.log(weekStart)
         const fetchColumnEvents = async () => {
 
         let weekEnd = new Date(weekStart)
@@ -38,6 +41,7 @@ export function useCalendarSync(weekStart, setIsLoading, setEvents){
     };
 
     const handleEventUpdated = (updatedEvent) => {
+        console.log("updated Event: ", updatedEvent)
         setEvents(prev => 
             prev.map(event => event.id === updatedEvent.id
                 ? updatedEvent

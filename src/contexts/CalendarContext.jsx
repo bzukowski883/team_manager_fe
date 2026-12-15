@@ -8,40 +8,41 @@ export function CalendarProvider({ children }) {
     const [curDateTime, setCurDateTime] = useState(new Date())
     const [events, setEvents] = useState([])
     const [isLoading, setIsLoading] = useState(true);
-    const HOUR_SCALE_IN_PX = 50;
-    const [weeks, setWeeks] = useState(0)
-    const [weekStart, setWeekStart] = useState(() => {
+    const HOUR_SCALE_IN_PX = 100;
+    const [weeks, setWeeks] = useState(0);
+
+    const weekStart = useMemo(() => {
         const start = new Date();
+
         start.setHours(0, 0, 0, 0);
+
+        // Go to beginning of current week (Sunday)
         start.setDate(start.getDate() - start.getDay());
+
+        // Apply week offset
+        start.setDate(start.getDate() + (weeks * 7));
+
         return start;
-    });
+    }, [weeks]);
+
     const columnEvents = useMemo(() => {
         return Map.groupBy(
             events,
             ({ startDate }) => startDate
         );
     }, [events]);
-
-
-    const MoveWeek = () => {
-        let change = new Date(weekStart)
-        change.setDate(change.getDate() + (weeks * 7))
-        setWeekStart(change)
-    }
     
     useCalendarSync(weekStart, setIsLoading, setEvents)
 
     return (
         <CalendarContext.Provider value={{
             weekStart,
-            setWeekStart,
             curDateTime,
             setCurDateTime,
             events,
             setEvents,
             columnEvents,
-            MoveWeek,
+            setWeeks,
             HOUR_SCALE_IN_PX,
             isLoading
         }}>

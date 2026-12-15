@@ -11,16 +11,14 @@ import { CreateMessageBox } from "./CreateMessageBox";
 /** the flex column under the messages tab that displays the messages in a scrollable column.*/
 export default function MessagesDisplayColumn() {
 
-  const {isLoading, messages, columnMessages} = useContext(MessagesContext);
+  const { messages, columnMessages} = useContext(MessagesContext);
 
   return(
     <div className="display-channel">
       <CreateMessageBox/>
       <div className="messages-display-column">
         <div className="inner-messages-display-column">
-          {isLoading
-          ? ( <h1>loading</h1> )
-          : messages?.map((message, index) => {
+          {messages?.map((message, index) => {
               return(
                 <DisplayMessage1 message={message} key={index}/>
               )
